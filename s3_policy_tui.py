@@ -357,13 +357,13 @@ class StatementEditorScreen(ModalScreen[Optional[StatementModel]]):
                     Button("Pick Actions", id="pick_actions"),
                     id="actions_row",
                 ),
-                Input(
-                    value=", ".join(self.statement.resources),
-                    placeholder="Resource ARNs, comma-separated",
-                    id="resources",
-                ),
                 Horizontal(
-                    Input(id="resources", placeholder="Resource ARN"),
+                    Input(
+                        value=", ".join(self.statement.resources),
+                        placeholder="Resource ARNs, comma-separated",
+                        id="resources",
+                    ),
+                    # Input(id="resources", placeholder="Resource ARN"),
                     Button("Bucket", id="tpl_bucket", classes="template-btn"),
                     Button("Object", id="tpl_object", classes="template-btn"),
                     Button("Prefix", id="tpl_prefix", classes="template-btn"),
