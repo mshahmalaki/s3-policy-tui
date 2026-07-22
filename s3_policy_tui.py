@@ -271,17 +271,62 @@ class StatementEditorScreen(ModalScreen[Optional[StatementModel]]):
     CSS = """
     #statement_modal {
         width: 88%;
-        height: 90%;
+        height: 95%;
         border: round yellow;
         background: $surface;
         padding: 1 2;
     }
-    #conditions_list {
-        height: 10;
-        border: round $accent;
-    }
+
     #statement_buttons {
         margin-top: 1;
+    }
+
+    #actions_row {
+        height: 3;
+        align: left middle;
+    }
+
+    #actions_display {
+        width: 1fr;
+        height: 2;
+        border: none;
+        background: $surface-lighten-1;
+        color: $text;
+        padding: 0 1;
+    }
+
+    #pick_actions {
+        height: 3;
+        min-width: 15;
+        margin-left: 1;
+    }
+
+    #resources_row {
+        height: 3;
+        margin: 1 0 1 0;
+    }   
+
+    #resources {
+        width: 1fr;
+    }
+
+    .template-btn {
+        min-width: 8;
+        height: 3;
+        margin-left: 1;
+    }
+
+    #conditions_list {
+        height: 5;
+        border: solid $primary;
+        margin: 0;
+        padding: 0;
+        border: round $accent;
+    }
+
+    #condition_ops_row Button {
+        min-width: 12;
+        height: 3;
     }
     """
 
@@ -305,13 +350,12 @@ class StatementEditorScreen(ModalScreen[Optional[StatementModel]]):
                     id="effect",
                 ),
                 Horizontal(
-                    Input(
-                        value=", ".join(self.selected_actions),
-                        placeholder="Actions",
+                    Static(
+                        ", ".join(self.selected_actions) or "No actions selected",
                         id="actions_display",
-                        disabled=True,
                     ),
                     Button("Pick Actions", id="pick_actions"),
+                    id="actions_row",
                 ),
                 Input(
                     value=", ".join(self.statement.resources),
@@ -319,9 +363,11 @@ class StatementEditorScreen(ModalScreen[Optional[StatementModel]]):
                     id="resources",
                 ),
                 Horizontal(
-                    Button("Bucket ARN", id="tpl_bucket"),
-                    Button("Object ARN", id="tpl_object"),
-                    Button("Prefix ARN", id="tpl_prefix"),
+                    Input(id="resources", placeholder="Resource ARN"),
+                    Button("Bucket", id="tpl_bucket", classes="template-btn"),
+                    Button("Object", id="tpl_object", classes="template-btn"),
+                    Button("Prefix", id="tpl_prefix", classes="template-btn"),
+                    id="resources_row",
                 ),
                 Select(
                     options=PRINCIPAL_TYPES,
@@ -339,6 +385,7 @@ class StatementEditorScreen(ModalScreen[Optional[StatementModel]]):
                     Button("Add Condition", id="add_condition"),
                     Button("Edit Condition", id="edit_condition"),
                     Button("Delete Condition", id="delete_condition"),
+                    id="condition_ops_row",
                 ),
                 Horizontal(
                     Button("Save Statement", id="save", variant="success"),
@@ -449,7 +496,8 @@ class StatementEditorScreen(ModalScreen[Optional[StatementModel]]):
         if result is None:
             return
         self.selected_actions = result
-        self.query_one("#actions_display", Input).value = ", ".join(result)
+        actions_display = self.query_one("#actions_display", Static)
+        actions_display.update(", ".join(result))
 
     def _handle_condition_add(self, result: Optional[ConditionEntry]) -> None:
         if result is None:
