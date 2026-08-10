@@ -1,0 +1,78 @@
+# S3 Policy Generator (TUI) 🚀
+
+A powerful Graphical Terminal User Interface (TUI) designed using the **Textual** library to simplify the creation of complex AWS S3 policies. Instead of manually typing JSON, this tool provides an interactive interface for defining conditions, resources, and actions.
+
+## ✨ Key Features
+
+* **Interactive TUI:** A smooth user experience in the terminal environment powered by the advanced Textual library.
+* **Statement Management:** Ability to add multiple Statements with unique identifiers (SIDs).
+* **Smart Defaults:** Shortcut buttons for common resource types (Bucket, Object, and Prefix) to minimize typing errors.
+* **Live Preview:** Real-time display of the generated JSON structure next to the editor panel.
+* **Condition Management:** A dedicated section for defining complex conditional rules.
+* **Direct Saving:** Option to automatically save the final output to a `policy.json` file.
+
+## 🛠 Requirements
+
+* Python version 3.8 or higher
+* A terminal with support for colors and special characters (e.g., iTerm2, Windows Terminal, or Termux).
+
+## 🚀 Installation & Setup
+
+1. First, clone the repository or download the files:
+
+```bash
+git clone <repository-url>
+cd s3_policy_generator
+```
+
+2. Install the required dependencies using `pip`:
+
+```bash
+pip install -r requirements.txt
+```
+
+3. Run the application:
+
+```bash
+python s3_policy_tui.py
+```
+
+## ⌨️ Shortcuts
+
+While running the application, you can use the following keys for quick navigation and actions:
+
+| Key | Action | Description |
+| :--- | :--- | :--- |
+| `a` | **Add** | Add a new Statement to the list. |
+| `e` | **Edit** | Edit the selected item in the list. |
+| `d` | **Delete** | Delete the selected item (with confirmation). |
+| `r` | **Refresh** | Instantly update the JSON output section. |
+| `s` | **Save** | Save the final file to a local path. |
+| `q` | **Quit** | Exit the application. |
+
+## 🏗 Application Architecture
+
+* **Action Picker:** Select standard S3 actions to prevent typos.
+* **Resource Templates:** Use predefined templates for S3 ARNs.
+* **Condition Editor:** Manage variables such as IpAddress, StringEquals, and others in the Conditions section.
+
+## 📄 Sample Output (policy.json)
+
+After using the **Save** feature, a file with the following structure will be generated:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowS3Read",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject"],
+      "Resource": ["arn:aws:s3:::my-bucket/*"]
+    }
+  ]
+}
+```
+
+---
+*Made with ❤️ for easier AWS management.*
