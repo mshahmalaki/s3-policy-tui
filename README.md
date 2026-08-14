@@ -1,6 +1,10 @@
 # S3 Policy Generator (TUI) 🚀
 
+![S3 Policy Generator header](img/header.png)
+
 A powerful Graphical Terminal User Interface (TUI) designed using the **Textual** library to simplify the creation of complex AWS S3 policies. Instead of manually typing JSON, this tool provides an interactive interface for defining conditions, resources, and actions.
+
+![S3 Policy Generator](img/s3-policy-generator.png)
 
 ## ✨ Key Features
 
@@ -10,6 +14,20 @@ A powerful Graphical Terminal User Interface (TUI) designed using the **Textual*
 * **Live Preview:** Real-time display of the generated JSON structure next to the editor panel.
 * **Condition Management:** A dedicated section for defining complex conditional rules.
 * **Direct Saving:** Option to automatically save the final output to a `policy.json` file.
+
+## 🖼 Interface Preview
+
+### Main Window
+
+![Main window](img/main-window.png)
+
+### Action Selector
+
+![Actions selector](img/actions-selector.png)
+
+### Statement Editor
+
+![Statement editor](img/statement-editor.png)
 
 ## 🛠 Requirements
 
