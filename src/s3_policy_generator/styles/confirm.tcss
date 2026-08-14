@@ -1,0 +1,7 @@
+#confirm_modal {
+    width: 40%;
+    height: auto;
+    border: round red;
+    background: $surface;
+    padding: 1 2;
+}

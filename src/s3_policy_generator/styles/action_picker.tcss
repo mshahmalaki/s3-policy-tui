@@ -1,0 +1,19 @@
+#picker {
+    width: 80%;
+    height: 85%;
+    border: round cyan;
+    background: $surface;
+    padding: 1 2;
+}
+
+#action_list {
+    height: 1fr;
+    overflow-y: auto;
+    border: round $primary;
+    padding: 1;
+}
+
+#picker_buttons {
+    height: auto;
+    margin-top: 1;
+}

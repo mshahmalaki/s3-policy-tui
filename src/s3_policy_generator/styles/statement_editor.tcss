@@ -1,0 +1,49 @@
+#statement_modal {
+    width: 88%;
+    height: 95%;
+    border: round yellow;
+    background: $surface;
+    padding: 1 2;
+}
+
+#statement_buttons {
+    margin-top: 1;
+}
+
+#actions_row, #resources_row {
+    height: 3;
+    align: left middle;
+}
+
+#resources_row {
+    margin: 1 0;
+}
+
+#actions_display, #resources {
+    width: 1fr;
+}
+
+#actions_display {
+    height: 2;
+    background: $surface-lighten-1;
+    padding: 0 1;
+}
+
+#pick_actions, .template-btn {
+    height: 3;
+    margin-left: 1;
+}
+
+.template-btn {
+    min-width: 8;
+}
+
+#conditions_list {
+    height: 5;
+    border: round $accent;
+}
+
+#condition_ops_row Button {
+    min-width: 12;
+    height: 3;
+}

@@ -1,9 +1,12 @@
 # Ignore all .pyc files
 *.pyc
+__pycache__/
 
 # Ignore the build directory and its contents
 /build/*
 *.json
+*.egg-info/
+.pytest_cache/
 
 # Ignore specific configuration files
 .idea/

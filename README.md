@@ -25,16 +25,18 @@ git clone <repository-url>
 cd s3_policy_generator
 ```
 
-2. Install the required dependencies using `pip`:
+2. Install the application and its required dependencies:
 
 ```bash
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
 3. Run the application:
 
 ```bash
-python s3_policy_tui.py
+python3 s3_policy_tui.py
+# or, after installation:
+s3-policy-tui
 ```
 
 ## ⌨️ Shortcuts
@@ -52,9 +54,26 @@ While running the application, you can use the following keys for quick navigati
 
 ## 🏗 Application Architecture
 
-* **Action Picker:** Select standard S3 actions to prevent typos.
-* **Resource Templates:** Use predefined templates for S3 ARNs.
-* **Condition Editor:** Manage variables such as IpAddress, StringEquals, and others in the Conditions section.
+The project follows a `src/` package layout. Domain models and policy
+serialization have no dependency on Textual, which keeps them easy to test and
+reuse. The terminal UI is split into screens and reusable widgets, while file
+writing is isolated in a service.
+
+```text
+src/s3_policy_generator/
+├── models/       # IAM condition/statement models and policy assembly
+├── services/     # Side effects such as saving JSON
+├── screens/      # Modal editing flows
+├── widgets/      # Reusable Textual controls
+├── styles/       # TCSS styles, separate from Python
+└── app.py        # UI composition and orchestration
+```
+
+Run the non-UI regression tests with:
+
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
 
 ## 📄 Sample Output (policy.json)
 

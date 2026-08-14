@@ -1,0 +1,11 @@
+#condition_modal {
+    width: 70%;
+    height: auto;
+    border: round green;
+    background: $surface;
+    padding: 1 2;
+}
+
+#condition_buttons {
+    margin-top: 1;
+}

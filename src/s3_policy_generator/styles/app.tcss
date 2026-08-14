@@ -1,0 +1,37 @@
+Screen {
+    align: center middle;
+}
+
+#main {
+    width: 95%;
+    height: 95%;
+    border: round $success;
+    padding: 1 2;
+}
+
+#title {
+    height: 3;
+    content-align: center middle;
+    text-style: bold;
+}
+
+#left_panel {
+    width: 38%;
+    border: round $primary;
+    padding: 1;
+}
+
+#right_panel {
+    width: 62%;
+    border: round $secondary;
+    padding: 1;
+}
+
+#statement_list, #json_output {
+    height: 1fr;
+}
+
+.row_buttons {
+    margin-top: 1;
+    height: auto;
+}
